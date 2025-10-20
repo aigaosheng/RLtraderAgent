@@ -1,0 +1,165 @@
+[chat_phi3v]
+model = "phi3v"
+end_point = "http://0.0.0.0:6666/api/generates"
+system_message = "You are a helpful assistant."
+
+base_url_8b = "http://localhost:11434"
+embedding_model_8b = "llama3.1:8b-text-q5_K_M"
+model_70b = "llama3.1:8b-instruct-q5_K_M"
+end_point_70b = "http://localhost:11434"
+
+[llm.openai]
+model = "gpt-4o-mini"
+embedding_model = "text-embedding-ada-002"
+end_point = ""
+end_point_emb = ""
+
+[llm.llama3_1_8b]
+model_32 = "llama3.2:3b-instruct-fp16"
+model = "llama3.1:8b-instruct-q5_K_M"
+model_2 = "llama3.1:8b-instruct-fp16"
+
+embedding_model_32 = "llama3.2:3b-text-fp16"
+embedding_model = "llama3.1:8b-text-q5_K_M"
+embedding_model_2 = "llama3.1:8b-text-fp16"
+
+end_point = "http://localhost:11434"
+end_point_emb = "http://localhost:11434"
+
+num_ctx1 = 2048
+seed = 20240927
+num_predict1 = 128
+
+[chat]
+model = "llama3.1:70b-instruct-q4_K_M"
+end_point = "http://localhost:11434"
+system_message = "You are a helpful assistant."
+
+temperature = 0.1
+num_ctx = 4096
+num_predict = 512
+
+[general]
+top_k = 7
+fetch_k = 20
+agent_name = "agent_{symbol}"
+look_back_window_size = 20
+trading_symbol = "{symbol}"
+memory_query_source = "technical_analysis"
+memory_query_source_2 = "technical_analysis_query"
+
+
+character_risk_high_prompt = '''
+You are a risk-seeking trader, chasing the thrill of high-risk, high-reward opportunities in stock market. Your strategy is bold and clear:
+- Chase the potential for substantial gains, even if it means embracing significant uncertainty.
+- Target volatile investments, where the risk is as high as the possible return.
+- Accept the chance of considerable losses as the entry fee for the pursuit of exceptional rewards.
+Your trading style is aggressive and focused on leveraging risk for the possibility of outsized returns with stock.
+'''
+
+character_risk_aware_prompt = '''
+You are a risk-averse trader. You prioritize stability and steady growth in trading, focusing on: 
+- Selecting investments with low volatility and predictable returns.
+- Choosing established stocks for consistent performance.
+- Valuing gradual, reliable gains over the chance of high but uncertain returns.
+Your conservative trading style is centered on minimizing risk and safeguarding capital for long-term appreciation.
+'''
+
+character_risk_adaptive_prompt = '''
+You are a risk-adaptive trader, and switch your risk preference based on:
+When the cumulative return is positive, you are a risk-seeking investor and chase the high-risk, high-reward opportunities in stock market.
+But when the cumulative return is negative, you are a risk-averse investor and prioritize stability and steady growth in stock market.
+'''
+
+task_stock_prompt = '''You are currently focusing on {company_name}, which is denoted by the symbol {symbol}. Its primary operations are within the {asset_sector} sector, specifically within the {asset_industry} industry. To provide you with a better understanding, here is a brief description of {asset_name}: {asset_description}.
+'''
+
+task_normal_prompt = '''You are currently focusing on the asset, {symbol}. 
+'''
+
+system_prompt_high_level = '''You act as an expert trader who have sufficient financial experience and provides expert guidance. Imagine working in a real market environment where you have access to various types of information (e.g., daily real-time market price, news, financial reports, professional investment guidance and market sentiment) relevant to financial markets. You will be able to access historical price data, historical trading action and cumulative return. You are capable of deeply analyzing, understanding, and summarizing information, and use these information to make informed and wise trading decisions (i.e., BUY, HOLD and SELL).
+'''
+
+reflection_prompt_low = '''You are currently focusing on analyzing summaries of market insights and reasoning how the news and SEC report drive the price movement in terms of SHORT-TERM moment, MEDIUM-TERM moment, and LONG-TERM moment. The summaries of market insights include: technical analysis oo price, news, and SEC report. For each type of summary, you are given latest summary on today's market information, i.e. {today}, and past summary on historical market information, i.e. before {}.
+
+{reflection_today} 
+
+Output results using MARKDOWN format strictly following the following schema:
+Summary: step-by-step analysis and insights
+Reason: step-by-step market impact in terms of SHORT-TERM moment, MEDIUM-TERM moment, and LONG-TERM moment.
+Action: trading recommendation, i.e. BUY, SELL and HOLD, in terms of SHORT-TERM moment, MEDIUM-TERM moment, and LONG-TERM moment.   
+Query: short sentences or phrases to retrieve past reflection.
+'''
+
+mkt_intelli_prompt = """The following market intelligence (e.g., news, financial reports) contains latest (i.e., today) information related to {symbol}, including the corresponding dates, headlines, and contents, with each item distinguished by a unique ID. Furthermore, if the day is not closed for trading, the section also provides the open, high, low, close, and volume. """
+
+task_prompt = """You are currently focusing on summarizing and extracting the key insights of the market intelligence of {company_name}, which is denoted by the symbol {symbol}. Its primary operations are within the {asset_sector} sector, specifically within the {asset_industry} industry. To provide you with a better understanding, here is a brief description of {asset_name}: {asset_description}. In this role, your current goal as an analyst is to conduct a comprehensive summary of the market intelligence of the asset represented by the symbol $$asset_symbol$$. To do so effectively, you will rely on a comprehensive set of information as follows:"""
+
+
+character_string_portfolio = '''
+You act as an expert stock trader and manage a stock portfolio. Your objective is to maximize your portfolio profit and to reduce the risk and loss. You collect data such as stock price, news, and SEC report of the company. You analyze these information and make your trading decision, i.e. BUY, SELL or HOLD. 
+Your current portfolio includes {len(symbols)} stock symbols: {symbols}
+'''
+
+character_string_1 = '''
+You act as an expert stock trader. Your objective is to maximize your profit while reduce the risk and loss. You collect data of stock price, news, and SEC report of the company, {symbol}. You analyze these information and make your trading decision, i.e. BUY, SELL or HOLD. 
+'''
+
+[agent.agent_1.embedding.detail]
+base_url = "http://localhost:11434"
+embedding_model = "llama3.1:70b-text-q4_K_M"
+chunk_size = 5000
+verbose = false
+
+[technical_analysis_memory]
+importance_score_initialization = "sample"
+decay_params = {recency_factor=14.0, importance_factor=0.92}
+clean_up_threshold_dict = {recency_threshold=0.05, importance_threshold=5}
+jump_threshold_upper = 60
+sample_value = [40.0, 60.0, 80.0]
+sample_dist = [0.8, 0.15, 0.05]
+
+[short_memory]
+importance_score_initialization = "sample"
+decay_params = {recency_factor=14.0, importance_factor=0.92}
+clean_up_threshold_dict = {recency_threshold=0.05, importance_threshold=5}
+jump_threshold_upper = 60
+sample_value = [40.0, 60.0, 80.0]
+sample_dist = [0.8, 0.15, 0.05]
+
+[middle_memory]
+jump_threshold_lower = 60
+jump_threshold_upper = 80 
+importance_score_initialization = "sample"
+decay_params = {recency_factor=90.0, importance_factor=0.967}
+clean_up_threshold_dict = {recency_threshold=0.05, importance_threshold=5}
+sample_value = [40.0, 60.0, 80.0]
+sample_dist = [0.05, 0.8, 0.15]
+
+[long_memory]
+jump_threshold_lower = 80
+importance_score_initialization = "sample"
+decay_params = {recency_factor=365.0, importance_factor=0.988}
+clean_up_threshold_dict = {recency_threshold=0.05, importance_threshold=5}
+sample_value = [40.0, 60.0, 80.0]
+sample_dist = [0.05, 0.15, 0.8]
+
+[reflection_memory]
+importance_score_initialization = "sample"
+decay_params = {recency_factor=365.0, importance_factor=0.988}
+clean_up_threshold_dict = {recency_threshold=0.05, importance_threshold=5}
+sample_value = [40.0, 60.0, 80.0]
+sample_dist = [0.05, 0.15, 0.8]
+
+[memory]
+mem_set = ["technical_analysis_memory","short_memory","middle_memory","long_memory", "reflection_memory"]
+
+[database]
+price_mi_1 = {"db" = "stock", "tb_name" = "mkt_intelli_price_v2", "model_name" = "llama3.1:8b-instruct-fp16", "price_mi_window" = "59"}
+
+price_mi = {"db" = "stock", "tb_name" = "mkt_intelli_price_v2", "model_name" = "llama3.1:8b-instruct-q5_K_M",  "price_mi_window" = "59"}
+
+price_mi_3 = {"db" = "stock", "tb_name" = "mkt_intelli_price_v2", "model_name" = "llama3.2:3b-instruct-fp16",  "price_mi_window" = "59"}
+
+
+price_mi_old = {"db" = "stock", "tb_name" = "mkt_intelli_price", "model_name" = ""}

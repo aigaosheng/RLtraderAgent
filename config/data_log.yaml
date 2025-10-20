@@ -1,0 +1,26 @@
+finagent_result_root: "/home/gs/work/FinAgent_result/r4"
+train_checkpoint_path: "train_checkpoint"
+# train_model_output: "train_model_output"
+log_path: "output_log"
+test_checkpoint_path: "train_checkpoint"
+# test_checkpoint_path: "test_checkpoint"
+# test_results_path: "test_results"
+start_time_train: "2023-10-01"
+end_time_train: "2023-12-31"
+start_time_test: "2024-01-01" #"2024-01-01" #
+end_time_test: "2024-11-11" #"2024-11-08"
+use_news: False
+use_sec: False
+use_finnhub_news_mi: False
+symbol: "QQQ" #NVDA,A,KO,SQQQ,PLTR,CRWD,AMZN" #,"" #QQQ,TSLA,AAPL,MSFT,
+price_source: "finnhub"
+llm_model_type: "llama3_1_8b"
+# llm_model_type: "openai"
+# is_continue_train: False
+symbol_22: "QQQ,SQQQ,TSLA,AAPL,NVDA,A,MSFT,AMZN"
+symbol_tmp: "QQQ,TSLA,NVDA,SQQQ,A,MSFT,AAPL,GOOG,AMZN,BABA"
+
+evaluation_strategy: "longonly" #"both" #
+
+live_predict: False #live: start_time_test=end_time_test, start_time_train = start_time_test - MAX_MOMENT+3
+
